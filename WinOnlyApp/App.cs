@@ -9,12 +9,12 @@ public static class MauiProgram
     public static MauiApp CreateMauiApp()
     {
         var builder = MauiApp.CreateBuilder();
-        builder
-            .UseMauiApp<App>();
 
 #if DEBUG
         builder.Logging.AddDebug();
 #endif
+
+        builder.UseMauiApp<App>();
 
         return builder.Build();
     }
@@ -23,12 +23,7 @@ public static class MauiProgram
 public partial class App : Application
 {
     protected override Window CreateWindow(IActivationState? activationState)
-    {
-        return new Window(new NavigationPage(new MainPage()))
-        {
-            Title = "My MAUI App"
-        };
-    }
+        => new(new NavigationPage(new MainPage())) { Title = "My MAUI App" };
 }
 
 public partial class MainPage : ContentPage
